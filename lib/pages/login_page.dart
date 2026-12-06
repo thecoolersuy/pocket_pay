@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pocket_pay/widgets/logo_widget.dart';
+import 'package:pocket_pay/widgets/text_form_field_widget.dart';
 
 class LoginPage extends StatelessWidget {
   const new({super.key});
@@ -29,12 +30,12 @@ class LoginPage extends StatelessWidget {
                       children: [
                         Logo(color: Colors.white,size: 32,),
                         SizedBox(height: 25,),
-                        Text("Registration", style:GoogleFonts.notoSansSymbols(
+                        Text("Login", style:GoogleFonts.notoSansSymbols(
                           color: Colors.white,
                           fontSize: 30,
                           fontWeight: FontWeight.w600,
                         )),
-                        Text("Join today and simplify your digital wallet",style: GoogleFonts.inter(
+                        Text("Login to your PocketPay account",style: GoogleFonts.inter(
                           color: Colors.white,
                           fontSize: 16,
                           fontWeight: FontWeight.normal
@@ -49,102 +50,9 @@ class LoginPage extends StatelessWidget {
                 child: Column(
                   children: [
                     SizedBox(height: 30,),
-                    TextFormField(
-                      readOnly: true,
-                      decoration: InputDecoration(
-                        labelText: "Country",
-                        labelStyle: GoogleFonts.inter(
-                          color: Color(0xFF737373),
-                          fontSize: 19,
-                          fontWeight: FontWeight.normal
-                        ),
-                        hintText: "Select a country",
-                        hintStyle: GoogleFonts.inter(
-                          color: Color(0xFF737373),
-                          fontSize: 18,
-                          fontWeight: FontWeight.normal
-                        ),
-                        floatingLabelBehavior: FloatingLabelBehavior.always,
-                        filled: true,
-                        fillColor: Color(0xFFFFFFFF),
-                        contentPadding: const EdgeInsets.symmetric(horizontal:16, vertical: 18),
-
-                        suffixIcon: const Icon(
-                            Icons.keyboard_arrow_down_rounded,
-                            color: Color(0xFF808285),
-                        ),
-
-                        border: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0xFFE8E8E8),
-                            width: 2
-                          ),
-                          borderRadius: BorderRadius.circular(12)
-                        ),
-
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0xFFE8E8E8),
-                            width: 2
-                          ),
-                          borderRadius: BorderRadius.circular(12)
-                        ),
-
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0xFFE8E8E8),
-                            width: 2
-                          ),
-                          borderRadius: BorderRadius.circular(12)
-                        )
-                      ),
-                    ),
+                    CustomTextFormField(labelText: "Email or Phone Number", hintText: "Enter your phone number"),
                     SizedBox(height: 20,),
-                    TextFormField(
-                      readOnly: true,
-                      decoration: InputDecoration(
-                          labelText: "Phone Number",
-                          labelStyle: GoogleFonts.inter(
-                              color: Color(0xFF737373),
-                              fontSize: 19,
-                              fontWeight: FontWeight.normal
-                          ),
-                          hintText: "+1 | Phone Number",
-                          hintStyle: GoogleFonts.inter(
-                              color: Color(0xFF737373),
-                              fontSize: 18,
-                              fontWeight: FontWeight.normal
-                          ),
-                          floatingLabelBehavior: FloatingLabelBehavior.always,
-                          filled: true,
-                          fillColor: Color(0xFFFFFFFF),
-                          contentPadding: const EdgeInsets.symmetric(horizontal:16, vertical: 18),
-
-                          border: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                  color: Color(0xFFE8E8E8),
-                                  width: 2
-                              ),
-                              borderRadius: BorderRadius.circular(12)
-                          ),
-
-                          enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                  color: Color(0xFFE8E8E8),
-                                  width: 2
-                              ),
-                              borderRadius: BorderRadius.circular(12)
-                          ),
-
-                          focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                  color: Color(0xFFE8E8E8),
-                                  width: 2
-                              ),
-                              borderRadius: BorderRadius.circular(12)
-                          )
-                      ),
-                    ),
+                    CustomTextFormField(labelText: "PIN",hintText: "Enter your PIN code",),
                     SizedBox(height: 20,),
                     SizedBox(
                       width: double.infinity,
@@ -172,3 +80,4 @@ class LoginPage extends StatelessWidget {
     );
   }
 }
+
