@@ -1,0 +1,29 @@
+import 'package:flutter/material.dart';
+import 'package:pocket_pay/widgets/logo_widget.dart';
+
+class SplashPage extends StatelessWidget {
+  const SplashPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F5F5),
+      body: Center(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(
+              "assets/images/splash_logo.png",
+              width: 60,
+              height: 60,
+            ),
+            const SizedBox(width: 12),
+            Logo(color: Color(0xFF2A61EE),size: 40,),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
