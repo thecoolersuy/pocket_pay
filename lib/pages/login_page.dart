@@ -2,12 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pocket_pay/pages/dashboard_page.dart';
 import 'package:pocket_pay/widgets/logo_widget.dart';
 import 'package:pocket_pay/widgets/text_form_field_widget.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
   const new({super.key});
 
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  final _globalKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion(
@@ -47,30 +54,37 @@ class LoginPage extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical:2),
-                child: Column(
-                  children: [
-                    SizedBox(height: 30,),
-                    CustomTextFormField(labelText: "Email or Phone Number", hintText: "Enter your phone number"),
-                    SizedBox(height: 20,),
-                    CustomTextFormField(labelText: "PIN",hintText: "Enter your PIN code",),
-                    SizedBox(height: 20,),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 52,
-                      child: ElevatedButton(
-                          style:ElevatedButton.styleFrom(
-                             backgroundColor: Color(0xFF2A61EE),
-                             shape: RoundedRectangleBorder(
-                               borderRadius: BorderRadius.circular(10),
-                             )
-                          ),
-                          onPressed: (){}, child: Text("Continue",style: GoogleFonts.inter(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16
-                      ),)),
-                    )
-                  ],
+                child: Form(
+                  key: _globalKey,
+                  child: Column(
+                    children: [
+                      SizedBox(height: 30,),
+                      CustomTextFormField(labelText: "Email or Phone Number", hintText: "Enter your phone number", errorMessage: "Please enter your email or phone number",),
+                      SizedBox(height: 20,),
+                      CustomTextFormField(labelText: "PIN",hintText: "Enter your PIN code", errorMessage: "Please enter a PIN to continue",),
+                      SizedBox(height: 20,),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 52,
+                        child: ElevatedButton(
+                            style:ElevatedButton.styleFrom(
+                               backgroundColor: Color(0xFF2A61EE),
+                               shape: RoundedRectangleBorder(
+                                 borderRadius: BorderRadius.circular(10),
+                               )
+                            ),
+                            onPressed: (){
+                              if(_globalKey.currentState!.validate()){
+                                Navigator.push(context, MaterialPageRoute(builder: (context)=> const DashboardPage()));
+                              }
+                            }, child: Text("Continue",style: GoogleFonts.inter(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16
+                        ),)),
+                      )
+                    ],
+                  ),
                 ),
               )
             ],

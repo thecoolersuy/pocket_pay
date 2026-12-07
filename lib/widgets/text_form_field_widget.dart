@@ -5,11 +5,20 @@ import 'package:google_fonts/google_fonts.dart';
 class CustomTextFormField extends StatelessWidget {
   final String labelText;
   final String hintText;
+  final String errorMessage;
   const CustomTextFormField({
     super.key,
     required this.labelText,
     required this.hintText,
+    required this.errorMessage,
   });
+
+  String? validateValues(String? value){
+     if(value == null || value.isEmpty){
+       return errorMessage;
+     }
+     return null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +65,7 @@ class CustomTextFormField extends StatelessWidget {
               borderRadius: BorderRadius.circular(12)
           )
       ),
+      validator: validateValues,
     );
   }
 }
