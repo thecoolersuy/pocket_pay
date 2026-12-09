@@ -1,8 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:pocket_pay/pages/registration_page.dart';
 import 'package:pocket_pay/widgets/logo_widget.dart';
 
-class SplashPage extends StatelessWidget {
+class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
+
+  @override
+  State<SplashPage> createState() => _SplashPageState();
+}
+
+class _SplashPageState extends State<SplashPage> {
+
+  @override
+  void initState(){
+    super.initState();
+    _navigateToRegistration();
+  }
+
+  Future<void> _navigateToRegistration() async{
+    await Future.delayed(const Duration(seconds:2));
+
+    if(!mounted) return;
+
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> RegistrationPage()));
+  }
 
   @override
   Widget build(BuildContext context) {
