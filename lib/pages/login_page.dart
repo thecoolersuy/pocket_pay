@@ -75,7 +75,7 @@ class _LoginPageState extends State<LoginPage> {
                             ),
                             onPressed: (){
                               if(_globalKey.currentState!.validate()){
-                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> const DashboardPage()));
+                                Navigator.push(context, MaterialPageRoute(builder: (context)=> const DashboardPage()));
                               }
                             }, child: Text("Continue",style: GoogleFonts.inter(
                             color: Colors.white,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pocket_pay/pages/onboarding_page.dart';
 import 'package:pocket_pay/pages/registration_page.dart';
 import 'package:pocket_pay/widgets/logo_widget.dart';
 
@@ -22,7 +23,7 @@ class _SplashPageState extends State<SplashPage> {
 
     if(!mounted) return;
 
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> RegistrationPage()));
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> OnboardingPage()));
   }
 
   @override

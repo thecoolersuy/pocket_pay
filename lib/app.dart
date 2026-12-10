@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
         textTheme: GoogleFonts.notoSansTextTheme(),
       ),
       debugShowCheckedModeBanner: false,
-      home: const OnboardingPage(),
+      home: const SplashPage(),
     );
   }
 }

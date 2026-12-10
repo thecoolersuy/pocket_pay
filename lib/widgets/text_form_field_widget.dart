@@ -63,6 +63,20 @@ class CustomTextFormField extends StatelessWidget {
                   width: 2
               ),
               borderRadius: BorderRadius.circular(12)
+          ),
+          errorBorder: OutlineInputBorder(
+             borderSide: BorderSide(
+               color: Colors.red,
+               width: 2
+             ),
+            borderRadius: BorderRadius.circular(12)
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+              borderSide: BorderSide(
+                color: Colors.red,
+                width: 2
+              ),
+            borderRadius: BorderRadius.circular(12)
           )
       ),
       validator: validateValues,
