@@ -21,8 +21,6 @@ class _SplashPageState extends State<SplashPage> {
   Future<void> _navigateToRegistration() async{
     await Future.delayed(const Duration(seconds:2));
 
-    if(!mounted) return;
-
     Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> OnboardingPage()));
   }
 
