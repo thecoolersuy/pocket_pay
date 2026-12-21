@@ -1,48 +1,82 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pocket_pay/widgets/curved_appbar_widget.dart';
+import 'package:pocket_pay/pages/bottom_navigation_pages/finance_tracker_page.dart';
+import 'package:pocket_pay/pages/bottom_navigation_pages/home_page.dart';
+import 'package:pocket_pay/pages/bottom_navigation_pages/payments_page.dart';
+import 'package:pocket_pay/pages/bottom_navigation_pages/settings_page.dart';
 
-class DashboardPage extends StatelessWidget {
+class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
+
+  @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  int _selectedIndex = 0;
+
+  List<Widget> bottomNavigationPages = [
+    const HomePage(),
+    const FinanceTrackerPage(),
+    const PaymentsPage(),
+    const SettingsPage(),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color(0xFFF5F5F5),
       bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Color(0xFFFEFEFE),
+        selectedItemColor: Color(0xFF2A61EE),
+        unselectedItemColor: Color(0xFF454545),
+        selectedLabelStyle: GoogleFonts.notoSansSymbols(
+          fontSize: 15,
+          fontWeight: .w600,
+        ),
+        unselectedLabelStyle: GoogleFonts.notoSansSymbols(
+          fontSize: 15,
+          fontWeight: .w600,
+        ),
         type: .fixed,
         items: const [
           BottomNavigationBarItem(
             icon: ImageIcon(
               AssetImage("assets/icons/home.png"),
-              size: 20,
+              size: 26,
             ),
             label: "Home",
           ),
           BottomNavigationBarItem(
             icon: ImageIcon(
               AssetImage("assets/icons/tracker.png"),
-              size: 20,
+              size: 26,
             ),
             label: "Finance Tracker",
           ),
           BottomNavigationBarItem(
             icon: ImageIcon(
               AssetImage("assets/icons/statement.png"),
-              size: 20,
+              size: 26,
             ),
             label: "Payments",
           ),
           BottomNavigationBarItem(
             icon: ImageIcon(
               AssetImage("assets/icons/settings.png"),
-              size: 20,
+              size: 26,
             ),
             label: "Settings",
           ),
         ],
+        currentIndex: _selectedIndex,
+        onTap: (index) {
+          setState(() {});
+          _selectedIndex = index;
+        },
       ),
-      body: Column(children: [CurvedAppBar(title: "Dashboard Page")]),
+      body: bottomNavigationPages[_selectedIndex],
     );
   }
 }
