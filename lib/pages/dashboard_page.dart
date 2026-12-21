@@ -8,6 +8,41 @@ class DashboardPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: CurvedAppBar(title: "Dashboard"));
+    return Scaffold(
+      bottomNavigationBar: BottomNavigationBar(
+        type: .fixed,
+        items: const [
+          BottomNavigationBarItem(
+            icon: ImageIcon(
+              AssetImage("assets/icons/home.png"),
+              size: 20,
+            ),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(
+            icon: ImageIcon(
+              AssetImage("assets/icons/tracker.png"),
+              size: 20,
+            ),
+            label: "Finance Tracker",
+          ),
+          BottomNavigationBarItem(
+            icon: ImageIcon(
+              AssetImage("assets/icons/statement.png"),
+              size: 20,
+            ),
+            label: "Payments",
+          ),
+          BottomNavigationBarItem(
+            icon: ImageIcon(
+              AssetImage("assets/icons/settings.png"),
+              size: 20,
+            ),
+            label: "Settings",
+          ),
+        ],
+      ),
+      body: Column(children: [CurvedAppBar(title: "Dashboard Page")]),
+    );
   }
 }
