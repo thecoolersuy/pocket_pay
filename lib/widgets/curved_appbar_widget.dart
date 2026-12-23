@@ -3,8 +3,10 @@ import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class CurvedAppBar extends StatelessWidget {
-  final String title;
-  const new({super.key, required this.title});
+  final String? title;
+  final Widget? child;
+  final double height;
+  const new({super.key, this.title, this.child, this.height = 220});
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +14,7 @@ class CurvedAppBar extends StatelessWidget {
       children: [
         Container(
           width: double.infinity,
-          height: 180,
+          height: height,
           decoration: BoxDecoration(
             color: Color(0xFF2A61EE),
             borderRadius: BorderRadius.only(
@@ -22,7 +24,7 @@ class CurvedAppBar extends StatelessWidget {
           ),
           child: SafeArea(
             child: Text(
-              title,
+              title ?? "",
               style: GoogleFonts.notoSansSymbols(
                 color: Colors.white,
                 fontSize: 22,
