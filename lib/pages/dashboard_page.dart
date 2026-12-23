@@ -1,3 +1,4 @@
+import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -53,8 +54,16 @@ class _DashboardPageState extends State<DashboardPage> {
               AssetImage("assets/icons/tracker.png"),
               size: 26,
             ),
-            label: "Finance Tracker",
+            label: "Finance",
           ),
+          BottomNavigationBarItem(
+            icon: SizedBox(
+              height: 26,
+              width: 26,
+            ),
+            label: "",
+          ),
+
           BottomNavigationBarItem(
             icon: ImageIcon(
               AssetImage("assets/icons/statement.png"),
@@ -70,12 +79,31 @@ class _DashboardPageState extends State<DashboardPage> {
             label: "Settings",
           ),
         ],
-        currentIndex: _selectedIndex,
+        currentIndex: _selectedIndex >= 2 ? _selectedIndex + 1 : _selectedIndex,
         onTap: (index) {
-          setState(() {});
-          _selectedIndex = index;
+          if (index == 2) return;
+          setState(() {
+            _selectedIndex = index > 2 ? index - 1 : index;
+          });
         },
       ),
+      floatingActionButton: SizedBox(
+        width: 70,
+        height: 70,
+        child: FloatingActionButton(
+          onPressed: () {},
+          elevation: 4,
+          shape: const CircleBorder(),
+          backgroundColor: const Color(0xFF2A61EE),
+          child: Image.asset(
+            "assets/icons/qr.png",
+            width: 38,
+            height: 38,
+            color: Colors.white,
+          ),
+        ),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       body: bottomNavigationPages[_selectedIndex],
     );
   }

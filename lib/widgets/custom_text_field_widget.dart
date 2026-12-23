@@ -8,6 +8,7 @@ class CustomTextFormField extends StatelessWidget {
   final String hintText;
   final String errorMessage;
   final bool isObscure;
+  final Widget? suffixIcon;
   const CustomTextFormField({
     super.key,
     required this.controller,
@@ -15,6 +16,7 @@ class CustomTextFormField extends StatelessWidget {
     required this.hintText,
     required this.errorMessage,
     this.isObscure = false,
+    this.suffixIcon,
   });
 
   String? validateValues(String? value) {
@@ -43,6 +45,7 @@ class CustomTextFormField extends StatelessWidget {
           fontWeight: FontWeight.normal,
         ),
         floatingLabelBehavior: FloatingLabelBehavior.always,
+        suffixIcon: suffixIcon,
         filled: true,
         fillColor: Color(0xFFFFFFFF),
         contentPadding: const EdgeInsets.symmetric(

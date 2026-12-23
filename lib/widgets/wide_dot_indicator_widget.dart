@@ -1,7 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 class WideDotIndicatorWidget extends StatelessWidget {
-  const WideDotIndicatorWidget({super.key});
+  final bool isActive;
+  const WideDotIndicatorWidget({super.key, required this.isActive});
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +13,7 @@ class WideDotIndicatorWidget extends StatelessWidget {
       height: 8,
       width: 110,
       decoration: BoxDecoration(
-        color: Color(0xFF24262A),
+        color: isActive ? Color(0xFF24262A) : Color(0xFFE2E4E8),
         borderRadius: BorderRadius.circular(4),
       ),
     );

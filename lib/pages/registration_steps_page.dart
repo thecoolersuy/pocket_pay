@@ -106,7 +106,9 @@ class _RegistrationStepsPageState extends State<RegistrationStepsPage> {
                       Row(
                         children: List.generate(
                           registrationSteps,
-                          (index) => WideDotIndicatorWidget(),
+                          (index) => WideDotIndicatorWidget(
+                            isActive: _currentStep == index,
+                          ),
                         ),
                       ),
                       SizedBox(height: 20),

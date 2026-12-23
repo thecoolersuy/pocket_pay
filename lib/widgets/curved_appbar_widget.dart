@@ -12,7 +12,7 @@ class CurvedAppBar extends StatelessWidget {
       children: [
         Container(
           width: double.infinity,
-          height: 150,
+          height: 180,
           decoration: BoxDecoration(
             color: Color(0xFF2A61EE),
             borderRadius: BorderRadius.only(

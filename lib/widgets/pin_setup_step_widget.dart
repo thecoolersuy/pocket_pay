@@ -1,8 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pocket_pay/widgets/custom_text_field_widget.dart';
 
-class PinSetupStep extends StatelessWidget {
+class PinSetupStep extends StatefulWidget {
   final TextEditingController pinController;
   final TextEditingController confirmPinController;
   final GlobalKey<FormState> formKey;
@@ -15,9 +16,16 @@ class PinSetupStep extends StatelessWidget {
   });
 
   @override
+  State<PinSetupStep> createState() => _PinSetupStepState();
+}
+
+class _PinSetupStepState extends State<PinSetupStep> {
+  bool isPasswordObscure = true;
+
+  @override
   Widget build(BuildContext context) {
     return Form(
-      key: formKey,
+      key: widget.formKey,
       child: Column(
         mainAxisSize: .min,
         crossAxisAlignment: .start,
@@ -32,19 +40,53 @@ class PinSetupStep extends StatelessWidget {
           ),
           SizedBox(height: 25),
           CustomTextFormField(
-            controller: pinController,
+            controller: widget.pinController,
             labelText: "New PIN",
             hintText: "Enter your PIN",
             errorMessage: "Please enter your PIN to continue",
-            isObscure: true,
+            isObscure: isPasswordObscure,
+            suffixIcon: IconButton(
+              onPressed: () {
+                setState(() {
+                  isPasswordObscure = !isPasswordObscure;
+                });
+              },
+              icon: Padding(
+                padding: .only(right: 15),
+                child: Image.asset(
+                  isPasswordObscure
+                      ? "assets/icons/unhide.png"
+                      : "assets/icons/hide.png",
+                  width: 25,
+                  height: 25,
+                ),
+              ),
+            ),
           ),
           SizedBox(height: 24),
           CustomTextFormField(
-            controller: confirmPinController,
+            controller: widget.confirmPinController,
             labelText: "Confirm PIN",
             hintText: "Enter your confirmation PIN",
             errorMessage: "Please enter your confirmation PIN to continue",
-            isObscure: true,
+            isObscure: isPasswordObscure,
+            suffixIcon: IconButton(
+              onPressed: () {
+                setState(() {
+                  isPasswordObscure = !isPasswordObscure;
+                });
+              },
+              icon: Padding(
+                padding: .only(right: 15),
+                child: Image.asset(
+                  isPasswordObscure
+                      ? "assets/icons/unhide.png"
+                      : "assets/icons/hide.png",
+                  width: 25,
+                  height: 25,
+                ),
+              ),
+            ),
           ),
         ],
       ),

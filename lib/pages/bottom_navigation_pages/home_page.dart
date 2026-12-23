@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pocket_pay/widgets/curved_appbar_widget.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -9,28 +10,7 @@ class HomePage extends StatelessWidget {
     return SizedBox.expand(
       child: Stack(
         children: [
-          Container(
-            width: double.infinity,
-            height: 190,
-            decoration: BoxDecoration(
-              color: Color(0xFF2A61EE),
-              borderRadius: BorderRadius.only(
-                bottomLeft: .circular(22),
-                bottomRight: .circular(22),
-              ),
-            ),
-            child: SafeArea(
-              child: Text(
-                "Home Page",
-                style: GoogleFonts.notoSansSymbols(
-                  color: Color(0xFFFFFFFF),
-                  fontSize: 22,
-                  fontWeight: .w500,
-                ),
-                textAlign: .center,
-              ),
-            ),
-          ),
+          CurvedAppBar(title: "Home Page"),
           Positioned(
             top: 120,
             left: 20,
