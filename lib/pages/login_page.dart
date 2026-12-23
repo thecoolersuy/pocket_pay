@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pocket_pay/pages/dashboard_page.dart';
 import 'package:pocket_pay/widgets/logo_widget.dart';
-import 'package:pocket_pay/widgets/text_form_field_widget.dart';
+import 'package:pocket_pay/widgets/custom_text_field_widget.dart';
 
 class LoginPage extends StatefulWidget {
   const new({super.key});
@@ -15,6 +15,9 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   final _globalKey = GlobalKey<FormState>();
+  final _emailPhoneController = TextEditingController();
+  final _pinController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion(
@@ -35,63 +38,102 @@ class _LoginPageState extends State<LoginPage> {
                     child: Column(
                       crossAxisAlignment: .start,
                       children: [
-                        Logo(color: Colors.white,size: 32,),
-                        SizedBox(height: 25,),
-                        Text("Login", style:GoogleFonts.notoSansSymbols(
+                        Logo(
                           color: Colors.white,
-                          fontSize: 30,
-                          fontWeight: FontWeight.w600,
-                        )),
-                        Text("Login to your PocketPay account",style: GoogleFonts.inter(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal
-                        ))
+                          size: 32,
+                        ),
+                        SizedBox(
+                          height: 25,
+                        ),
+                        Text(
+                          "Login",
+                          style: GoogleFonts.notoSansSymbols(
+                            color: Colors.white,
+                            fontSize: 30,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          "Login to your PocketPay account",
+                          style: GoogleFonts.inter(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
                       ],
                     ),
                   ),
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical:2),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 2,
+                ),
                 child: Form(
                   key: _globalKey,
                   child: Column(
                     children: [
-                      SizedBox(height: 30,),
-                      CustomTextFormField(labelText: "Email or Phone Number", hintText: "Enter your phone number", errorMessage: "Please enter your email or phone number",),
-                      SizedBox(height: 20,),
-                      CustomTextFormField(labelText: "PIN",hintText: "Enter your PIN code", errorMessage: "Please enter a PIN to continue",),
-                      SizedBox(height: 20,),
+                      SizedBox(
+                        height: 30,
+                      ),
+                      CustomTextFormField(
+                        controller: _emailPhoneController,
+                        labelText: "Email or Phone Number",
+                        hintText: "Enter your phone number",
+                        errorMessage: "Please enter your email or phone number",
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      CustomTextFormField(
+                        controller: _pinController,
+                        labelText: "PIN",
+                        hintText: "Enter your PIN code",
+                        errorMessage: "Please enter a PIN to continue",
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
                       SizedBox(
                         width: double.infinity,
                         height: 52,
                         child: ElevatedButton(
-                            style:ElevatedButton.styleFrom(
-                               backgroundColor: Color(0xFF2A61EE),
-                               shape: RoundedRectangleBorder(
-                                 borderRadius: BorderRadius.circular(10),
-                               )
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Color(0xFF2A61EE),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
                             ),
-                            onPressed: (){
-                              if(_globalKey.currentState!.validate()){
-                                Navigator.push(context, MaterialPageRoute(builder: (context)=> const DashboardPage()));
-                              }
-                            }, child: Text("Continue",style: GoogleFonts.inter(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w500,
-                            fontSize: 16
-                        ),)),
-                      )
+                          ),
+                          onPressed: () {
+                            if (_globalKey.currentState!.validate()) {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const DashboardPage(),
+                                ),
+                              );
+                            }
+                          },
+                          child: Text(
+                            "Continue",
+                            style: GoogleFonts.inter(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
-              )
+              ),
             ],
           ),
-        )
+        ),
       ),
     );
   }
 }
-

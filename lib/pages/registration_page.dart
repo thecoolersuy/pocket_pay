@@ -6,7 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:pocket_pay/pages/login_page.dart';
 import 'package:pocket_pay/pages/registration_steps_page.dart';
 import 'package:pocket_pay/widgets/logo_widget.dart';
-import 'package:pocket_pay/widgets/text_form_field_widget.dart';
+import 'package:pocket_pay/widgets/custom_text_field_widget.dart';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
@@ -19,6 +19,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
   Country? _selectedCountry;
   final TextEditingController _countryController = TextEditingController();
   final _globalKey = GlobalKey<FormState>();
+
+  final _phoneController = TextEditingController();
 
   @override
   void dispose() {
@@ -167,6 +169,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       ),
                       SizedBox(height: 20),
                       CustomTextFormField(
+                        controller: _phoneController,
                         labelText: "Phone Number",
                         hintText:
                             "+${_selectedCountry?.phoneCode ?? '1'} | PhoneNumber",
