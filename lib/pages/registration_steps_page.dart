@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pocket_pay/pages/dashboard_page.dart';
 import 'package:pocket_pay/pages/login_page.dart';
 import 'package:pocket_pay/widgets/address_info_step_widget.dart';

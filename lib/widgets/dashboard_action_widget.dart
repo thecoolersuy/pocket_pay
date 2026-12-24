@@ -1,10 +1,13 @@
 import 'package:flutter/widgets.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class DashboardActionWidget extends StatelessWidget {
   final String text;
   final String imageUrl;
-  const new({super.key, required this.text, required this.imageUrl});
+  const DashboardActionWidget({
+    super.key,
+    required this.text,
+    required this.imageUrl,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -12,15 +15,19 @@ class DashboardActionWidget extends StatelessWidget {
       children: [
         Image.asset(
           imageUrl,
-          width: 30,
-          height: 30,
+          width: 32,
+          height: 32,
+        ),
+        SizedBox(
+          height: 6,
         ),
         Text(
           text,
-          style: GoogleFonts.notoSansSymbols(
+          style: TextStyle(
+            fontFamily: "Noto Sans SemiBold",
             color: Color(0xFF454545),
             fontSize: 15,
-            fontWeight: .w600,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ],

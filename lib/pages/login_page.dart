@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pocket_pay/pages/dashboard_page.dart';
 import 'package:pocket_pay/widgets/logo_widget.dart';
 import 'package:pocket_pay/widgets/custom_text_field_widget.dart';
 
 class LoginPage extends StatefulWidget {
-  const new({super.key});
+  const LoginPage({super.key});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -47,7 +46,8 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         Text(
                           "Login",
-                          style: GoogleFonts.notoSansSymbols(
+                          style: TextStyle(
+                            fontFamily: "Noto Sans SemiBold",
                             color: Colors.white,
                             fontSize: 30,
                             fontWeight: FontWeight.w600,
@@ -55,7 +55,8 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         Text(
                           "Login to your PocketPay account",
-                          style: GoogleFonts.inter(
+                          style: TextStyle(
+                            fontFamily: "Noto Sans Regular",
                             color: Colors.white,
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
@@ -118,7 +119,8 @@ class _LoginPageState extends State<LoginPage> {
                           },
                           child: Text(
                             "Continue",
-                            style: GoogleFonts.inter(
+                            style: TextStyle(
+                              fontFamily: "Noto Sans Medium",
                               color: Colors.white,
                               fontWeight: FontWeight.w500,
                               fontSize: 16,

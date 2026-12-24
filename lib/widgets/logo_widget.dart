@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class Logo extends StatelessWidget {
   final Color color;
@@ -15,17 +14,18 @@ class Logo extends StatelessWidget {
     return RichText(
       text: TextSpan(
         text: "Pocket",
-        style: GoogleFonts.notoSans(
-          color:  color,
+        style: TextStyle(
+          fontFamily: "Noto Sans Medium",
+          color: color,
           fontSize: size,
         ),
         children: <TextSpan>[
           TextSpan(
             text: 'Pay',
-            style: GoogleFonts.inter(
-              fontWeight: FontWeight.w800,
-              fontStyle: FontStyle.italic,
-              color:  color,
+            style: TextStyle(
+              fontFamily: "Noto Sans Black",
+              fontStyle: .italic,
+              color: color,
               fontSize: size,
             ),
           ),

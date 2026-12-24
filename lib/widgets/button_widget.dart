@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class ButtonWidget extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
-  const new({super.key, required this.text, required this.onPressed});
+  const ButtonWidget({super.key, required this.text, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +21,8 @@ class ButtonWidget extends StatelessWidget {
         onPressed: onPressed,
         child: Text(
           "Continue",
-          style: GoogleFonts.inter(
+          style: TextStyle(
+            fontFamily: "Noto Sans Medium",
             color: Colors.white,
             fontWeight: FontWeight.w500,
             fontSize: 16,

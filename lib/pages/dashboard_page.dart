@@ -1,7 +1,6 @@
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pocket_pay/pages/bottom_navigation_pages/finance_tracker_page.dart';
 import 'package:pocket_pay/pages/bottom_navigation_pages/home_page.dart';
 import 'package:pocket_pay/pages/bottom_navigation_pages/payments_page.dart';
@@ -32,13 +31,15 @@ class _DashboardPageState extends State<DashboardPage> {
         backgroundColor: Color(0xFFFEFEFE),
         selectedItemColor: Color(0xFF2A61EE),
         unselectedItemColor: Color(0xFF454545),
-        selectedLabelStyle: GoogleFonts.notoSansSymbols(
+        selectedLabelStyle: TextStyle(
+          fontFamily: "Noto Sans SemiBold",
           fontSize: 15,
-          fontWeight: .w600,
+          fontWeight: FontWeight.w600,
         ),
-        unselectedLabelStyle: GoogleFonts.notoSansSymbols(
+        unselectedLabelStyle: TextStyle(
+          fontFamily: "Noto Sans SemiBold",
           fontSize: 15,
-          fontWeight: .w600,
+          fontWeight: FontWeight.w600,
         ),
         type: .fixed,
         items: const [

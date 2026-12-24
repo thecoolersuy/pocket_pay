@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pocket_pay/widgets/custom_text_field_widget.dart';
 
 class AddressInfoStep extends StatelessWidget {
@@ -28,9 +27,10 @@ class AddressInfoStep extends StatelessWidget {
         children: [
           Text(
             "Address Information",
-            style: GoogleFonts.inter(
+            style: TextStyle(
+              fontFamily: "Noto Sans SemiBold",
               fontSize: 20,
-              fontWeight: .w600,
+              fontWeight: FontWeight.w600,
               color: Color(0xFF24262A),
             ),
           ),

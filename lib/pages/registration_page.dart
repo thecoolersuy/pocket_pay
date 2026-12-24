@@ -2,7 +2,6 @@ import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pocket_pay/pages/login_page.dart';
 import 'package:pocket_pay/pages/registration_steps_page.dart';
 import 'package:pocket_pay/widgets/logo_widget.dart';
@@ -34,7 +33,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
       countryListTheme: CountryListThemeData(
         flagSize: 25,
         backgroundColor: Colors.white,
-        textStyle: GoogleFonts.inter(fontSize: 16, color: Colors.black87),
+        textStyle: TextStyle(
+          fontFamily: "Noto Sans Regular",
+          fontSize: 16,
+          color: Colors.black87,
+        ),
         bottomSheetHeight: 500,
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         inputDecoration: InputDecoration(
@@ -74,18 +77,20 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         SizedBox(height: 25),
                         Text(
                           "Registration",
-                          style: GoogleFonts.notoSansSymbols(
+                          style: TextStyle(
+                            fontFamily: "Noto Sans SemiBold",
                             color: Colors.white,
                             fontSize: 30,
-                            fontWeight: .w600,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         Text(
                           "Join today and simplify your digital wallet",
-                          style: GoogleFonts.inter(
+                          style: TextStyle(
+                            fontFamily: "Noto Sans Regular",
                             color: Colors.white,
                             fontSize: 16,
-                            fontWeight: .normal,
+                            fontWeight: FontWeight.normal,
                           ),
                         ),
                       ],
@@ -109,13 +114,15 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         readOnly: true,
                         decoration: InputDecoration(
                           labelText: "Country",
-                          labelStyle: GoogleFonts.inter(
+                          labelStyle: TextStyle(
+                            fontFamily: "Noto Sans Regular",
                             color: Color(0xFF737373),
                             fontSize: 19,
                             fontWeight: FontWeight.normal,
                           ),
                           hintText: "Select a country",
-                          hintStyle: GoogleFonts.inter(
+                          hintStyle: TextStyle(
+                            fontFamily: "Noto Sans Regular",
                             color: Color(0xFF737373),
                             fontSize: 18,
                             fontWeight: FontWeight.normal,
@@ -199,7 +206,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           },
                           child: Text(
                             "Continue",
-                            style: GoogleFonts.inter(
+                            style: TextStyle(
+                              fontFamily: "Noto Sans Medium",
                               color: Colors.white,
                               fontWeight: FontWeight.w500,
                               fontSize: 16,

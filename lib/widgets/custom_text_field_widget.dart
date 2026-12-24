@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class CustomTextFormField extends StatelessWidget {
   final TextEditingController? controller;
@@ -33,13 +32,15 @@ class CustomTextFormField extends StatelessWidget {
       obscureText: isObscure,
       decoration: InputDecoration(
         labelText: labelText,
-        labelStyle: GoogleFonts.inter(
+        labelStyle: TextStyle(
+          fontFamily: "Noto Sans Regular",
           color: Color(0xFF737373),
           fontSize: 19,
           fontWeight: FontWeight.normal,
         ),
         hintText: hintText,
-        hintStyle: GoogleFonts.inter(
+        hintStyle: TextStyle(
+          fontFamily: "Noto Sans Regular",
           color: Color(0xFF737373),
           fontSize: 18,
           fontWeight: FontWeight.normal,
