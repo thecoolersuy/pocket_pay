@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pocket_pay/pages/dashboard_page.dart';
+import 'package:pocket_pay/pages/splash_page.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
         fontFamily: "Noto Sans Regular",
       ),
       debugShowCheckedModeBanner: false,
-      home: const DashboardPage(),
+      home: const SplashPage(),
     );
   }
 }

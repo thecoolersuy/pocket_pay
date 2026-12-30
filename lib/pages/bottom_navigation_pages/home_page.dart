@@ -1,6 +1,5 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:pocket_pay/widgets/curved_appbar_widget.dart';
 import 'package:pocket_pay/widgets/dashboard_action_widget.dart';
 import 'package:pocket_pay/widgets/logo_widget.dart';
@@ -272,6 +271,9 @@ class HomePage extends StatelessWidget {
                                   ),
                                 ),
                                 TextButton(
+                                  style: TextButton.styleFrom(
+                                    padding: .zero,
+                                  ),
                                   onPressed: () {},
                                   child: Text(
                                     "Fund your wallet",
@@ -497,6 +499,7 @@ class HomePage extends StatelessWidget {
                   child: Padding(
                     padding: .fromLTRB(23, 24, 20, 20),
                     child: Row(
+                      mainAxisAlignment: .start,
                       children: [
                         Expanded(
                           child: Column(
@@ -508,8 +511,10 @@ class HomePage extends StatelessWidget {
                                 ),
                               ),
                               Row(
+                                mainAxisAlignment: .start,
                                 children: [
                                   TextButton(
+                                    style: TextButton.styleFrom(padding: .zero),
                                     onPressed: () {},
                                     child: Text(
                                       "Start Tracking",
@@ -520,9 +525,9 @@ class HomePage extends StatelessWidget {
                                     ),
                                   ),
                                   Image.asset(
-                                    "assets/icons/right_arrow.png",
-                                    width: 20,
-                                    height: 20,
+                                    "assets/icons/circle_arrow.png",
+                                    width: 25,
+                                    height: 25,
                                   ),
                                 ],
                               ),
